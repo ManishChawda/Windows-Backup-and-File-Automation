@@ -1,0 +1,52 @@
+# Generated reports and exports
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.json
+
+# Operational logs
+*.log
+*.bak
+*.old
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.secret
+*.credentials
+credentials.*
+secrets.*
+vault.yml
+vault.yaml
+
+# Private keys and certificates
+*.pem
+*.key
+*.pfx
+*.p12
+*.cer
+*.crt
+
+# PowerShell editor/session artifacts
+*.psd1.bak
+ConsoleHost_history.txt
+
+# Windows and editor metadata
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Build/package output
+dist/
+build/
+*.zip
