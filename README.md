@@ -2,15 +2,13 @@
 
 A collection of practical Windows administration scripts for backup operations, file management, reporting, and routine automation using PowerShell, Robocopy, and Windows batch scripting.
 
-This repository is intended as a reusable reference for Windows system administrators and infrastructure professionals. Scripts are organized by tool and operational purpose.
+This repository is intended as a reusable reference for Windows system administrators and infrastructure professionals. Scripts are organized by operational purpose.
 
 ## Repository contents
 
-### PowerShell
+### PowerShell — Folder and File Counter
 
-#### Reporting — Folder and File Counter
-
-**Script:** `PowerShell/Reporting/Folder-File-Counter.ps1`
+**Script:** `Folder-File-Counter.ps1`
 
 Generates a CSV inventory report for a selected directory.
 
@@ -21,7 +19,7 @@ The script:
 - Exports the results to a CSV file.
 - Can optionally open the generated report.
 
-The root directory and report output path are supplied as parameters. No environment-specific server names, internal network addresses, usernames, or passwords are embedded in the script.
+The source directory and report output path are supplied as parameters. No environment-specific server names, internal network addresses, usernames, or passwords are embedded in the published script.
 
 ## Requirements
 
@@ -29,14 +27,14 @@ The root directory and report output path are supplied as parameters. No environ
 - Read access to the directory being inventoried
 - Write access to the report output directory
 
-No external PowerShell modules or Python packages are required for the folder and file counter.
+No external PowerShell modules or Python packages are required.
 
 ## Usage
 
-Open PowerShell and run the script with the source directory and output CSV path:
+Run the script with the source directory and output CSV path:
 
 ```powershell
-.\PowerShell\Reporting\Folder-File-Counter.ps1 `
+.\Folder-File-Counter.ps1 `
     -RootPath "C:\Data\Photos" `
     -OutputFile "C:\Reports\Folder_Count_Report.csv"
 ```
@@ -44,7 +42,7 @@ Open PowerShell and run the script with the source directory and output CSV path
 To specify a different nested folder name and open the report after export:
 
 ```powershell
-.\PowerShell\Reporting\Folder-File-Counter.ps1 `
+.\Folder-File-Counter.ps1 `
     -RootPath "C:\Data\Photos" `
     -OutputFile "C:\Reports\Folder_Count_Report.csv" `
     -NestedFolderName "Albums" `
@@ -63,7 +61,7 @@ The output directory is created if it does not already exist.
 | `Files` | Number of descendant files |
 | `TotalItems` | Sum of descendant subdirectories and files |
 
-Counts are recursive. Therefore, a parent directory's totals include items in its descendants; those same items can also be included in the rows for child directories. Do not add all report rows together as a unique overall total.
+Counts are recursive. A parent directory's totals include items in its descendants; those same items can also be included in the rows for child directories. Do not add all report rows together as a unique overall total.
 
 ## Security and safe use
 
@@ -73,18 +71,13 @@ Counts are recursive. Therefore, a parent directory's totals include items in it
 - Generated reports and operational logs should be reviewed before sharing because they may contain sensitive file names or paths.
 - Run scripts with only the permissions required for the task.
 
-## Repository structure
+## Current repository structure
 
 ```text
 Windows-Backup-and-File-Automation/
-├── PowerShell/
-│   └── Reporting/
-│       └── Folder-File-Counter.ps1
-├── Robocopy/
-├── Documentation/
-├── Screenshots/
-├── README.md
-└── .gitignore
+├── .gitignore
+├── Folder-File-Counter.ps1
+└── README.md
 ```
 
 Additional scripts and documentation will be added as they are reviewed and sanitized.
