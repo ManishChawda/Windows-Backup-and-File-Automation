@@ -108,3 +108,12 @@ Additional scripts and documentation will be added as they are reviewed and sani
 ## Disclaimer
 
 Review and adapt these scripts for your environment before operational use. This repository is not a substitute for a tested backup strategy, monitoring, or recovery procedures.
+
+
+## Testing Status
+
+| Script | Status | Validation |
+|---|---|---|
+| `Folder-File-Counter.ps1` | Tested | Successfully executed using an isolated sample directory. Verified recursive folder counts, file counts, CSV report generation, and automatic report opening. |
+
+**Testing Note:** Testing was performed using sample data in a temporary directory. Production photo and video directories were not modified.
