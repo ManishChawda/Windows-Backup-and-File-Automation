@@ -7,16 +7,16 @@ REM Sanitized public example. Configure values for your environment.
 REM ============================================================
 
 REM Local source folder.
-set "SOURCE=C:\SourceData\FolderToBackup"
+set "SOURCE=%TEMP%\Robocopy-Isolated-Test\Source"
 
 REM Remote SMB administrative share and destination folder.
 REM Example share format: \\SERVER\SHARE$
-set "REMOTE_SHARE=\\SERVER\SHARE$"
+set "REMOTE_SHARE=\\localhost\RobocopyLab"
 set "DEST=%REMOTE_SHARE%\FolderToBackup"
 
 REM Account used to authenticate to the remote SMB share.
 REM Example format: DOMAIN\username
-set "REMOTE_USER=DOMAIN\username"
+set "REMOTE_USER=HOME-PC\Administrator"
 
 REM Log file created beside this batch script.
 set "LOG_FILE=%~dp0Single-Folder-Remote-Backup.log"

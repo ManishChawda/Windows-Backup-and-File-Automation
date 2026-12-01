@@ -112,8 +112,16 @@ Review and adapt these scripts for your environment before operational use. This
 
 ## Testing Status
 
+The following scripts have been validated using isolated test data and temporary directories.
+
 | Script | Status | Validation |
 |---|---|---|
-| `Folder-File-Counter.ps1` | Tested | Successfully executed using an isolated sample directory. Verified recursive folder counts, file counts, CSV report generation, and automatic report opening. |
+| `Folder-File-Counter.ps1` | Tested | Successfully verified recursive folder counts, file counts, CSV report generation, and automatic report opening. |
+| `Single-Folder-Remote-Backup.bat` | Tested | Successfully verified remote SMB share connection, Robocopy execution, file copying, exit-code handling, and share disconnection. |
+| `Office-Remote-Backup-Sanitized.bat` | Pending | Awaiting original-versus-GitHub script comparison and isolated testing. |
 
-**Testing Note:** Testing was performed using sample data in a temporary directory. Production photo and video directories were not modified.
+**Testing Note:**
+
+Testing was performed using temporary sample directories and an isolated SMB share. Production photo, video, and office backup directories were not modified.
+
+Scripts marked as Pending have not yet completed validation. Testing status will be updated as each script is reviewed and tested.
