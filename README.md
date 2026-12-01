@@ -1,90 +1,83 @@
 # Windows Backup and File Automation
 
-A collection of Windows batch and PowerShell scripts for folder and file management, reporting, and remote backup automation.
+A collection of practical Windows administration scripts for backup operations, file management, reporting, and routine automation using PowerShell, Robocopy, and Windows batch scripting.
+
+This repository is intended as a reusable reference for Windows system administrators and infrastructure professionals. Scripts are reviewed and sanitised before publication.
 
 ## Repository Contents
 
-| Script | Purpose |
-|---|---|
-| `Folder-File-Counter.ps1` | Recursively counts folders and files and generates a CSV report. |
-| `Single-Folder-Remote-Backup.bat` | Copies a single source folder to a remote Windows SMB share using Robocopy. |
-| `Office-Remote-Backup-Sanitized.bat` | Demonstrates multi-folder remote backup from a Windows PC to a remote Windows SMB share. |
+### 1. PowerShell — Folder and File Counter
 
-## Features
+**Script:** `Folder-File-Counter.ps1`
 
-- Recursive folder and file counting.
-- CSV report generation.
-- Remote SMB share connection and authentication.
-- Single-folder and multi-folder backup using Robocopy.
-- Robocopy logging and exit-code handling.
-- Missing source-folder detection.
-- Remote share disconnection after backup.
+Generates a CSV inventory report for a selected directory.
 
-## Requirements
+**Features:**
+- Includes the selected root directory and its immediate subdirectories.
+- Optionally includes the immediate subdirectories inside a named child directory. The default child-folder name is `Video Albums`.
+- Recursively counts files and subdirectories within each reported directory.
+- Exports results to CSV and can optionally open the report.
 
-- Windows 10 or Windows 11.
-- Windows PowerShell for the PowerShell script.
-- Robocopy (included with Windows).
-- Network connectivity to the destination Windows system.
-- Appropriate SMB share and folder permissions.
-- An authorised Windows account for remote authentication.
+**Requirements:** Windows PowerShell 5.1 or PowerShell 7+, read access to the source directory, and write access to the report directory. No external modules are required.
 
-## Configuration
+**Usage:**
 
-The backup scripts contain example configuration values.
+```powershell
+.\Folder-File-Counter.ps1 `
+    -RootPath "C:\Data\Photos" `
+    -OutputFile "C:\Reports\Folder_Count_Report.csv"
+```
 
-Before using them:
+Optional nested folder and automatic report opening:
 
-1. Configure the local source folder.
-2. Configure the remote SMB share.
-3. Configure the destination folder.
-4. Specify an authorised account.
-5. Verify source and destination paths.
-6. Confirm network connectivity and SMB permissions.
+```powershell
+.\Folder-File-Counter.ps1 `
+    -RootPath "C:\Data\Photos" `
+    -OutputFile "C:\Reports\Folder_Count_Report.csv" `
+    -NestedFolderName "Albums" `
+    -OpenReport
+```
 
-The published scripts use generic example folder names and should be adapted to the intended environment.
+**CSV fields:** `FolderName`, `FolderPath`, `SubFolders`, `Files`, and `TotalItems`.
 
-## Testing Status
+Counts are recursive. Parent rows include descendant items, so summing all rows does not produce a unique overall total.
 
-Scripts are validated individually using isolated sample data and temporary directories.
+---
 
-| Script | Status | Validation |
-|---|---|---|
-| `Folder-File-Counter.ps1` | Tested | Recursive folder and file counts, CSV report generation, and report opening verified. |
-| `Single-Folder-Remote-Backup.bat` | Tested | Remote SMB connection, Robocopy execution, file copying, exit-code handling, and share disconnection verified. |
-| `Office-Remote-Backup-Sanitized.bat` | Pending | Multi-folder remote backup validation is in progress. |
+### 2. Windows Batch and Robocopy — Selective Remote Office Backup
 
-### Testing Notes
+**Script:** `Office-Remote-Backup-Sanitized.bat`
 
-- Tests use temporary sample folders and an isolated SMB share.
-- Production photo, video, home, and office backup directories are not used for validation.
-- The Office multi-folder script will be marked Tested only after successful execution and result verification.
-- Testing status will be updated as each script completes validation.
+Copies six selected local folder locations to a remote Windows SMB share, for example over a VPN.
 
-## Safety Considerations
+**Features:**
+- Connects to an SMB share using `net use` and prompts for the password interactively.
+- Copies six selected folders:
+  - `Office\CV`
+  - `Office\Imp`
+  - `Office\KB-Misc`
+  - `Script`
+  - `Sophos Connect VPN`
+  - `UiPath`
+- Uses Robocopy `/E`, `/Z`, `/COPY:DAT`, `/DCOPY:DAT`, `/R:2`, `/W:5`, `/MT:8`, `/XJ`, `/XF "~$*"`, `/TEE`, and `/LOG+`.
+- Checks Robocopy return codes; codes 8 and above are treated as failures.
+- Reports missing source folders.
+- Attempts to disconnect the remote share after the copy operations.
+- Creates an appendable log file beside the batch script.
 
-- Review all source and destination paths before execution.
-- Use only authorised accounts and the minimum permissions required.
-- Check the destination before running a backup because files with matching names may be overwritten.
-- Review generated logs for errors.
-- Generated reports and logs may contain sensitive file names or paths. Review them before sharing.
-- Never publish passwords, private hostnames, internal IP addresses, or confidential directory structures.
+**Before use:** Configure `SOURCE_ROOT`, `REMOTE_SHARE`, `DEST_ROOT`, and `REMOTE_USER` in the script. The six source folders must exist beneath `SOURCE_ROOT`.
 
-## Robocopy Exit Codes
+**Requirements:** Windows, Robocopy, VPN/network connectivity where applicable, and permission to access and write to the remote SMB share.
 
-Robocopy uses several exit codes to report the outcome of a copy operation.
+---
 
-| Exit code | General meaning |
-|---|---|
-| 0 | No files copied; no differences detected. |
-| 1 | Files copied successfully. |
-| 2–7 | Non-failure statuses, including extra files or differences. |
-| 8 or higher | At least one copy failure occurred. |
+### 3. Windows Batch and Robocopy — Single-Folder Remote Backup
 
-The backup scripts treat exit codes 8 and above as failures.
+**Script:** `Single-Folder-Remote-Backup.bat`
 
-## Disclaimer
+Copies one configured local folder to a destination folder on a remote Windows SMB share.
 
-These scripts are provided as public examples for learning and administrative automation. Review and adapt them for your environment before operational use.
-
-This repository is not a substitute for a tested backup strategy, monitoring, or recovery procedures.
+**Features:**
+- Connects to the remote SMB share using `net use`.
+- Prompts interactively for the account password; no password is stored in the script.
+- Copies
